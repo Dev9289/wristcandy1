@@ -1,0 +1,93 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+/* Ambient background glow */
+.login-page::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-muted) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+body.has-marquee .login-page { padding-top: 80px; }
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 52px 44px;
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.login-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-border) 50%, transparent 100%);
+}
+
+.login-logo {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: 0.45em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  color: var(--white);
+  text-align: center;
+}
+.login-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 44px;
+  text-align: center;
+}
+.login-field { margin-bottom: 24px; }
+.login-label {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin-bottom: 10px;
+  display: block;
+}
+.login-input {
+  width: 100%;
+  padding: 14px 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  outline: none;
+  background: var(--bg-deep);
+  color: var(--white);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.login-input:focus {
+  border-color: var(--gold-border);
+  box-shadow: 0 0 0 3px var(--gold-muted);
+}
+.login-input::placeholder { color: var(--gray-400); }
+
+.login-hint { font-size: 11px; color: var(--gray-500); margin-top: 18px; line-height: 1.6; text-align: center; }
+.login-hint a { color: var(--gold-light); text-decoration: none; }
+.login-hint a:hover { color: var(--white); }
+
+#loginError,
+#registerError { color: #e09090; font-size: 11px; margin-top: 10px; min-height: 18px; letter-spacing: 0.04em; }
